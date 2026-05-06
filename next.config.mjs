@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: '/', destination: '/dispatcher/cargo', permanent: false },
+      { source: '/dispatcher', destination: '/dispatcher/cargo', permanent: false },
+    ];
+  },
   // In production, previews are served via nginx path-proxy at /preview-{PORT}/*.
   // The dev server launcher sets NEXT_PUBLIC_ASSET_PREFIX=/preview-{PORT} so
   // /_next/static/ chunks resolve through the proxy. Empty in local dev.
