@@ -90,4 +90,22 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-medium tracking-tight;
   }
+  input[type="date"] {
+    color-scheme: light;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2rem;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  input[type="date"]::-webkit-datetime-edit {
+    color: hsl(var(--muted-foreground));
+  }
+  input[type="date"]:valid::-webkit-datetime-edit {
+    color: hsl(var(--foreground));
+  }
 }
